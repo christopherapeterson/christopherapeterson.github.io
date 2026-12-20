@@ -36,21 +36,6 @@ html.has-dot-cursor, html.has-dot-cursor * { cursor: none !important; }
 .project-page .navbar-logo-left, .service-page .navbar-logo-left { mix-blend-mode: normal; }
 .project-page .navbar-logo-left { filter: invert(1); }
 .project-hero-img { object-fit: cover; background-image: none; }
-.project-list { max-width: 72rem; margin: auto; }
-.project-card { display: block; }
-.project-card:focus-visible { outline-color: #9ac4ff; }
-.project-card:last-child { margin-bottom: 0; }
-.project-card .pcard-bg { transition: transform .3s ease-out; }
-.project-card:hover .pcard-bg, .project-card:focus-visible .pcard-bg { transform: scale(1.035); }
-.project-card .work-p { display: none; }
-.pcard-text::after {
-  content: "↗";
-  position: absolute;
-  inset: .6rem 1rem auto auto;
-  font: 1.4rem system-ui, sans-serif;
-}
-.project-card .pcard-text { padding-right: 3rem; }
-.project-list .tags-container { margin-top: .25rem; }
 .about-side-div h2 .h2-heading-large { font-size: inherit; }
 .about-side-div .relative { white-space: nowrap; }
 .about-side-div.img { min-width: 0; margin-right: 0; }
@@ -142,6 +127,46 @@ html.has-dot-cursor, html.has-dot-cursor * { cursor: none !important; }
 .marquee-img2 { height: auto; align-self: center; }
 @keyframes marquee-scroll { to { transform: translateX(-100%); } }
 
+/* The Past projects section inverts the list and logos together. */
+.project-list {
+  margin-block: clamp(2rem, 4vw, 4rem) 0;
+  padding: 0;
+  list-style: none;
+  font-size: inherit;
+  border-bottom: 1px solid #c7c7c7;
+}
+.project-list li { margin: 0; border-top: 1px solid #c7c7c7; }
+.project-link {
+  display: grid;
+  grid-template-columns: 36% 1fr auto;
+  align-items: center;
+  gap: .45rem 1.25rem;
+  padding: clamp(1.4rem, 2.3vw, 2.5rem) clamp(.5rem, 1.5vw, 1.5rem);
+  font: 400 .9375rem/1.5 Poppins, sans-serif;
+}
+.project-link h3 {
+  font: 700 clamp(1.4rem, 2.65vw, 2.75rem)/1.2 LemonMilk, sans-serif;
+  letter-spacing: -.025em;
+}
+.project-services { color: #515151; }
+.project-more { display: inline-flex; align-items: center; gap: .8em; white-space: nowrap; }
+.project-more img { width: 2em; }
+.project-link:focus-visible { outline-offset: -3px; }
+@media (hover: hover) and (pointer: fine) {
+  .project-link:hover { background: #edeff2; filter: invert(1); }
+}
+@media (max-width: 960px) {
+  .project-link { grid-template-columns: 1fr auto; font-size: .875rem; }
+  .project-services { grid-area: 2 / 1 / 3 / -1; }
+  .project-more { grid-area: 1 / 2; }
+}
+@media (max-width: 480px) {
+  .project-link { font-size: .75rem; column-gap: .5rem; }
+  .project-link h3 { font-size: clamp(1rem, 5.2vw, 1.4rem); }
+  .project-more { gap: .5em; }
+  .project-more img { width: 1.5em; }
+}
+
 .agency-footer {
   background: #101110;
   color: #f5f4ee;
@@ -223,9 +248,6 @@ html.has-dot-cursor, html.has-dot-cursor * { cursor: none !important; }
 }
 @media (max-width: 767px) {
   .section-hero .heading-display-large { max-width: none; font-size: 4em; }
-  .project-card { position: relative; top: auto; margin-bottom: 2.5rem; }
-  .project-card .pcard-text { inset: auto; }
-  .pcard-bg, .pcard-bg:hover { aspect-ratio: 4/3; }
   .service-link { --service-padding: 1rem 0; }
   .service-link img { width: 1.65rem; }
   .service-heading { font-size: clamp(1.1rem, 5.2vw, 2rem); }
@@ -241,7 +263,6 @@ html.has-dot-cursor, html.has-dot-cursor * { cursor: none !important; }
   .project-logos .unpadded-wordmark { padding-inline: min(2.4em, 4.8%); }
   .section-hero { height: 100svh; }
   .title-container { position: relative; height: 100%; }
-  .project-card { position: relative; top: 0; }
 }
 
 .section-service-hero.page-padding.section-spacing,
