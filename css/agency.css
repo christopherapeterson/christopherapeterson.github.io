@@ -127,44 +127,54 @@ html.has-dot-cursor, html.has-dot-cursor * { cursor: none !important; }
 .marquee-img2 { height: auto; align-self: center; }
 @keyframes marquee-scroll { to { transform: translateX(-100%); } }
 
-/* The Past projects section inverts the list and logos together. */
-.project-list {
-  margin-block: clamp(2rem, 4vw, 4rem) 0;
-  padding: 0;
-  list-style: none;
-  font-size: inherit;
-  border-bottom: 1px solid #c7c7c7;
+/* Restore the original portfolio styles without changing the case study pages. */
+#work .text-color-muted { color: #6e7073; }
+.section-work .work-side-div { min-width: 0; }
+.section-work ._w-heading { margin-top: .5em; font-size: 2.5em; }
+.section-work .tags-container { display: block; margin-top: 2em; }
+.section-work .work-tag {
+  margin-block: 0 .65em;
+  background: #141719;
+  color: #f6f8fa;
 }
-.project-list li { margin: 0; border-top: 1px solid #c7c7c7; }
-.project-link {
-  display: grid;
-  grid-template-columns: 36% 1fr auto;
+.section-work .work-p { display: block; font-size: inherit; margin-top: 2rem; }
+.section-work .work-img-container img { height: auto; }
+.work-more {
+  display: inline-flex;
   align-items: center;
-  gap: .45rem 1.25rem;
-  padding: clamp(1.4rem, 2.3vw, 2.5rem) clamp(.5rem, 1.5vw, 1.5rem);
-  font: 400 .9375rem/1.5 Poppins, sans-serif;
+  min-height: 44px;
+  gap: .9em;
+  margin-top: .6rem;
+  font: 400 .8rem/1.4 LemonMilk, sans-serif;
+  letter-spacing: .08em;
 }
-.project-link h3 {
-  font: 700 clamp(1.4rem, 2.65vw, 2.75rem)/1.2 LemonMilk, sans-serif;
-  letter-spacing: -.025em;
+.work-more:hover, .work-more:focus-visible { text-decoration: underline; text-underline-offset: .3em; }
+.project-hero-img.project-illustration { aspect-ratio: 6/5; object-fit: contain; box-shadow: none; }
+
+@media (max-width: 991px) {
+  .section-work .tags-container { margin-top: 1.5rem; }
+  .section-work .work-p { margin-top: 2em; }
 }
-.project-services { color: #515151; }
-.project-more { display: inline-flex; align-items: center; gap: .8em; white-space: nowrap; }
-.project-more img { width: 2em; }
-.project-link:focus-visible { outline-offset: -3px; }
-@media (hover: hover) and (pointer: fine) {
-  .project-link:hover { background: #edeff2; filter: invert(1); }
+@media (max-width: 767px) {
+  .section-work ._w-heading { font-size: 1.75em; }
+  .section-work .tags-container { margin-top: 1.25rem; }
 }
-@media (max-width: 960px) {
-  .project-link { grid-template-columns: 1fr auto; font-size: .875rem; }
-  .project-services { grid-area: 2 / 1 / 3 / -1; }
-  .project-more { grid-area: 1 / 2; }
+@media (max-width: 479px) {
+  .project-hero-heading-container .h1-heading-xlarge { font-size: min(3em, 9.7vw); }
+  .section-work .work-p { margin-top: .5em; }
+  .section-work .work-tag { max-width: 100%; margin-right: 1em; white-space: normal; }
 }
-@media (max-width: 480px) {
-  .project-link { font-size: .75rem; column-gap: .5rem; }
-  .project-link h3 { font-size: clamp(1rem, 5.2vw, 1.4rem); }
-  .project-more { gap: .5em; }
-  .project-more img { width: 1.5em; }
+
+/* The live site staggers the project label, name, tags, then copy and artwork. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .section-work .work-pending:not(:focus-within) { opacity: 0; transform: scale(.9); }
+  .section-work .work-shown {
+    transition: transform 1.6s ease var(--delay, 0s), opacity 1.2s ease var(--delay, 0s);
+  }
+  .section-work ._w-heading { --delay: .1s; }
+  .section-work .tags-container { --delay: .2s; }
+  .section-work .work-p, .section-work .work-img-container { --delay: .3s; }
+  .section-work .work-p:focus-within { transition: none; }
 }
 
 .agency-footer {
@@ -279,7 +289,7 @@ html.has-dot-cursor, html.has-dot-cursor * { cursor: none !important; }
 .project-hero-img { min-width: 0; }
 @media (max-width: 991px) {
   .project-hero-container { grid-template-columns: minmax(0, 1fr); }
-  .project-hero-container .project-hero-img { width: calc(100% - 1.25rem); margin-left: 1.25rem; }
+  .project-hero-container .project-hero-img:not(.project-illustration) { width: calc(100% - 1.25rem); margin-left: 1.25rem; }
   .service-page .section-service-hero h1.h1-heading-xlarge.vw {
     font-size: clamp(2rem, 9vw, 5rem);
     overflow-wrap: normal;

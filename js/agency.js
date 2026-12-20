@@ -140,6 +140,27 @@ if (aboutAnimation) {
   motion.addEventListener('change', updatePlayback);
 }
 
+const portfolio = document.querySelectorAll('.section-work');
+if (portfolio.length && !motion.matches && 'IntersectionObserver' in window) {
+  function reveal(entries, observer) {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.replace('work-pending', 'work-shown');
+      observer.unobserve(entry.target);
+    }
+  }
+
+  const copy = new IntersectionObserver(reveal);
+  const artwork = new IntersectionObserver(reveal, { rootMargin: '0px 0px -10% 0px' });
+  for (const project of portfolio) {
+    for (const element of project.querySelectorAll('.work-subh, ._w-heading, .tags-container, .work-p, .work-img-container')) {
+      element.classList.add('work-pending');
+      const observer = element.classList.contains('work-img-container') ? artwork : copy;
+      observer.observe(element);
+    }
+  }
+}
+
 const scene = document.querySelector('.spline-scene canvas');
 if (scene && !motion.matches) {
   let app;
