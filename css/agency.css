@@ -182,32 +182,10 @@ html.has-dot-cursor, html.has-dot-cursor * { cursor: none !important; }
 .work-outdoors img { object-position: 68% center; }
 .work-makermade img { object-position: center 61%; }
 
-/* Layer the original landing page graphics so the panels float above the laptop. */
-.work-pushground .work-art {
-  background: linear-gradient(155deg, white 30%, #f6f6f7 76%, #e9eaec);
-}
+/* Keep the right edge of the landing page in view during the hover zoom. */
 .work-pushground img {
-  position: absolute;
-  height: auto;
-}
-.work-pushground .campaign-brand {
-  top: 7.5%;
-  left: 5%;
-  width: 38%;
-}
-.work-pushground .campaign-laptop {
-  width: 62%;
-  top: 6%;
-  right: -4%;
-  transform: rotate(3deg);
-  filter: drop-shadow(0 10px 12px #14172015);
-}
-.work-pushground .campaign-panels {
-  width: 83%;
-  top: 18%;
-  left: 12%;
-  transform: rotate(4deg);
-  filter: drop-shadow(0 7px 10px #1417200d);
+  object-position: right center;
+  transform-origin: right center;
 }
 .work-labels {
   position: absolute;
@@ -251,7 +229,7 @@ html.has-dot-cursor, html.has-dot-cursor * { cursor: none !important; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .work-tile::after { transition: opacity 180ms ease; }
   .work-art img { transition: scale 550ms cubic-bezier(.2,.7,.2,1); }
-  .work-tile:hover img:not(.campaign-brand, .campaign-laptop) { scale: 1.035; }
+  .work-tile:hover img { scale: 1.035; }
 }
 @media (max-width: 740px) {
   .work-labels span { padding-inline: .38em; }
