@@ -64,6 +64,27 @@ function installDotCursor() {
 
 installDotCursor();
 
+// The liquid trail is optional. Keep the existing cursor independent of WebGL.
+const trailMedia = matchMedia(
+  '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)'
+);
+let removeTrail;
+async function syncCursorTrail() {
+  if (!trailMedia.matches) {
+    removeTrail?.();
+    removeTrail = undefined;
+    return;
+  }
+  try {
+    const { installCursorTrail } = await import('./cursor-trail.js');
+    if (trailMedia.matches && !removeTrail) removeTrail = installCursorTrail();
+  } catch {
+    // Some graphics drivers lack the floating-point render targets used by the trail.
+  }
+}
+trailMedia.addEventListener('change', syncCursorTrail);
+syncCursorTrail();
+
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const hero = document.querySelector('.title-container');
 
