@@ -151,8 +151,8 @@ html.has-dot-cursor, html.has-dot-cursor * { cursor: none !important; }
   gap: clamp(10px, 1vw, 16px);
   grid-template-columns: repeat(2, minmax(0, 1fr));
   /* Interleave the two columns so Tab and the mobile layout follow reading order. */
-  grid-template-rows: 4fr 32fr 15fr 31fr 6fr;
-  aspect-ratio: 100 / 93;
+  grid-template-rows: 3fr 33fr 14fr 26fr 14fr 23fr 22fr 14fr 38fr;
+  aspect-ratio: 1 / 2;
 }
 .work-grid::before { content: ""; grid-area: 1 / 2; }
 .work-tile {
@@ -166,6 +166,7 @@ html.has-dot-cursor, html.has-dot-cursor * { cursor: none !important; }
   box-shadow: 0 0 0 1px #15182112, 0 2px 4px #1518211a, 0 6px 16px -6px #15182121;
   scroll-margin-top: 1.5rem;
 }
+.work-tile:last-child { grid-row: span 1; }
 .work-art {
   position: absolute;
   inset: 0;
@@ -185,16 +186,13 @@ html.has-dot-cursor, html.has-dot-cursor * { cursor: none !important; }
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+/* Keep embedded wordmarks and the Noona result clear of the crop. */
+.work-slobuild img, .work-noona img, .work-algofy img {
   object-position: left center;
   transform-origin: left center;
 }
-.work-pushground .work-art {
-  background: linear-gradient(130deg, #f5b6a1, #ef7358);
-}
-.work-pushground img {
-  object-fit: contain;
-  transform: translate(2%, -6%) rotate(6deg) scale(1.03);
-}
+.work-outdoors img { object-position: 38% center; }
 .work-result {
   position: absolute;
   left: 6.3%;
@@ -268,7 +266,7 @@ html.has-dot-cursor, html.has-dot-cursor * { cursor: none !important; }
   }
   .work-grid::before { content: none; }
   .work-tile { aspect-ratio: 4 / 3; grid-row: auto; }
-  .work-noona { aspect-ratio: 1; }
+  .work-noona, .work-outdoors, .work-blackstrap { aspect-ratio: 1; }
   .work-pushground { aspect-ratio: 6 / 5; }
   .work-labels { font-size: clamp(.7rem, 3.15vw, .875rem); }
 }
