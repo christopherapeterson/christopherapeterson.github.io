@@ -3,6 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      // The Outdoors story and its gallery used to be anchors on this page.
+      function followOutdoorsLink() {
+        const hash = location.hash;
+        if (['#outdoors', '#outdoors-title', '#outdoors-work'].includes(hash)) {
+          location.replace('/projects/algofy-outdoors/' + location.search + (hash === '#outdoors' ? '' : hash));
+        }
+      }
+      followOutdoorsLink();
+      window.addEventListener('hashchange', followOutdoorsLink);
+    </script>
     <title>Algofy | No Average Agency</title>
     <meta
       name="description"
@@ -77,7 +88,7 @@
               <nav class="case-pager" aria-label="Browse projects">
                 <a href="/projects/pushground/#analytics" aria-label="Previous project, Pushground Analytics"><img src="/images/service-arrow.svg" class="arrow-left" alt="" width="33" height="20"></a>
                 <span>06 / 09</span>
-                <a href="/projects/algofy/#outdoors" aria-label="Next project, Algofy Outdoors"><img src="/images/service-arrow.svg" class="arrow-right" alt="" width="33" height="20"></a>
+                <a href="/projects/algofy-outdoors/" aria-label="Next project, Algofy Outdoors"><img src="/images/service-arrow.svg" class="arrow-right" alt="" width="33" height="20"></a>
               </nav>
             </div>
             <h1 id="algofy-title">Algofy</h1>
@@ -96,7 +107,6 @@
               <p>The agency had a strong client portfolio, but the website played little part in winning new business. Visitors needed a way to connect the services Algofy offered with the work it had already done.</p>
               <p>I rebuilt the site in Webflow. The homepage introduces the agency’s approach, and a dedicated case study library gives visitors a way to explore relevant clients and results.</p>
               <p>I also worked on the site’s search visibility and the path from a service page to an inquiry. The new site gave the team a place to send a prospect with a specific question about their industry.</p>
-              <a class="case-jump" href="#outdoors">See Algofy Outdoors <span aria-hidden="true">↓</span></a>
             </section>
             <div class="case-scope">
               <div>
@@ -110,8 +120,14 @@
             </div>
           </div>
           <section class="case-gallery" aria-labelledby="algofy-work">
-            <h2 id="algofy-work">The Algofy homepage</h2>
+            <h2 id="algofy-work">Agency site &amp; client work</h2>
             <div class="case-images">
+              <figure>
+                <a class="case-example screen" href="/images/Algofy---Website-Build.png" aria-label="Enlarge Algofy homepage and case study directory">
+                  <img loading="lazy" src="/images/Algofy---Website-Build.png" alt="Algofy homepage and case study directory">
+                </a>
+                <figcaption>Algofy’s homepage and case study directory.</figcaption>
+              </figure>
               <figure>
                 <a class="case-example photo" href="/images/algofy-cover.webp" aria-label="Enlarge Algofy’s dark homepage on a laptop">
                   <img loading="lazy" src="/images/algofy-cover.webp" alt="Algofy’s dark homepage on a laptop">
@@ -121,68 +137,11 @@
             </div>
           </section>
         </article>
-        <article class="case case-outdoors" id="outdoors" aria-labelledby="outdoors-title">
-          <header class="case-intro">
-            <div class="case-heading">
-              <a class="tagline" href="/#work">Past projects</a>
-              <nav class="case-pager" aria-label="Browse projects">
-                <a href="/projects/algofy/" aria-label="Previous project, Algofy"><img src="/images/service-arrow.svg" class="arrow-left" alt="" width="33" height="20"></a>
-                <span>07 / 09</span>
-                <a href="/projects/blackstrap/" aria-label="Next project, BlackStrap"><img src="/images/service-arrow.svg" class="arrow-right" alt="" width="33" height="20"></a>
-              </nav>
-            </div>
-            <h2 id="outdoors-title">Algofy Outdoors</h2>
-            <p>I built a separate site for Algofy’s outdoor division, giving gear brands a place to explore the agency’s experience in their industry.</p>
-          </header>
-          <div class="case-hero" aria-hidden="true">
-            <div class="case-poster">
-              <img class="case-background" src="/images/algofy-outdoors-cover.webp" loading="lazy" alt="">
-              <div class="case-brand">
-                <img src="/images/studies/algofy.svg" alt=""><span>Outdoors</span>
-              </div>
-            </div>
-          </div>
-          <div class="case-breakdown">
-            <section class="case-story">
-              <h3>Long story short</h3>
-              <p>An outdoor brand looking for a marketing partner has specific questions about products, seasons and customers. Relevant work could easily get lost in a portfolio spanning many industries.</p>
-              <p>I built the site around outdoor clients and their products. The homepage leads into examples of client work, with the services behind each project close at hand.</p>
-              <p>I also developed an organic content strategy around outdoor marketing searches. The team now had a set of topics to write about and a place to show prospective clients the work behind each one.</p>
-            </section>
-            <div class="case-scope">
-              <div>
-                <h3>Services</h3>
-                <ul><li>Web design</li><li>SEO</li><li>Content strategy</li></ul>
-              </div>
-              <div>
-                <h3>Platform</h3>
-                <ul><li>Webflow</li></ul>
-              </div>
-            </div>
-          </div>
-          <section class="case-gallery" aria-labelledby="outdoors-work">
-            <h3 id="outdoors-work">Algofy &amp; Algofy Outdoors</h3>
-            <div class="case-images">
-              <figure>
-                <a class="case-example screen" href="/images/Algofy---Website-Build.png" aria-label="Enlarge Algofy homepage and case study directory">
-                  <img loading="lazy" src="/images/Algofy---Website-Build.png" alt="Algofy homepage and case study directory">
-                </a>
-                <figcaption>Algofy’s homepage and case study directory.</figcaption>
-              </figure>
-              <figure>
-                <a class="case-example screen" href="/images/Algofy-Outdoors---Website-Build.png" aria-label="Enlarge Algofy Outdoors landing page and outdoor client case studies">
-                  <img loading="lazy" src="/images/Algofy-Outdoors---Website-Build.png" alt="Algofy Outdoors landing page and outdoor client case studies">
-                </a>
-                <figcaption>Algofy Outdoors’ homepage and client stories.</figcaption>
-              </figure>
-            </div>
-          </section>
-        </article>
         <nav class="case-continue" aria-label="More projects">
           <a class="case-index" href="/#work"><img src="/images/service-arrow.svg" class="arrow-left" alt="" width="33" height="20"> All projects</a>
-          <a class="case-next" href="/projects/blackstrap/">
-            <span>Next project</span>
-            BlackStrap <img src="/images/service-arrow.svg" class="arrow-right" alt="" width="33" height="20">
+          <a class="case-next" href="/projects/algofy-outdoors/">
+            <span>Related work</span>
+            Algofy Outdoors <img src="/images/service-arrow.svg" class="arrow-right" alt="" width="33" height="20">
           </a>
         </nav>
       </main>

@@ -282,14 +282,8 @@
 .case-images figure:only-child img { padding: 0; }
 .case-blackstrap { --columns: 38fr 62fr; }
 .case-makermade { --columns: 61fr 39fr; }
-.case-slobuild .case-example { height: auto; aspect-ratio: 4 / 3; }
-.case-algofy .case-images figure:only-child .case-example {
-  width: min(100%, 60rem);
-  height: auto;
-  aspect-ratio: 4 / 3;
-  margin-inline: auto;
-}
-.case-outdoors .case-example, .case-pushground .case-example { height: auto; aspect-ratio: 6 / 5; }
+.case-slobuild .case-example, .case-algofy .case-example { height: auto; aspect-ratio: 4 / 3; }
+.case-pushground .case-example { height: auto; aspect-ratio: 6 / 5; }
 
 .case-continue {
   margin-inline: var(--gutter);
