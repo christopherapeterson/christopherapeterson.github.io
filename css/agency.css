@@ -14,7 +14,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid currentColor; outline
 .home-page, .project-page, .service-page { display: flow-root; }
 
 /* The Webflow cursor-block inverts the pixels directly beneath it. */
-body > .cursor-block {
+body > .cursor-block, dialog > .cursor-block {
   position: fixed;
   inset: 0 auto auto 0;
   z-index: 1000;

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 1200 213" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g>
+        <path d="M982.7,2.7L982.7,9L1151.8,210.3L1173.2,210.3L1173.2,136L1061.2,2.7L982.7,2.7Z" style="fill:rgb(181,181,181);fill-rule:nonzero;"/>
+        <path d="M292.5,205L265.7,178.3L265.7,34.7L292.5,8L292.5,2.7L206.9,2.7L206.9,178.3L180.1,205L180.1,210.3L292.5,210.3L292.5,205Z" style="fill:rgb(181,181,181);fill-rule:nonzero;"/>
+        <path d="M42.8,136L32.1,136L26.8,178.3L0,205L0,210.3L74.9,210.3L74.9,205L48.2,178.3L42.8,136Z" style="fill:rgb(181,181,181);fill-rule:nonzero;"/>
+        <path d="M1025.5,136L1014.8,136L1009.5,178.3L982.7,205L982.7,210.3L1057.7,210.3L1057.7,205L1030.9,178.3L1025.5,136Z" style="fill:rgb(181,181,181);fill-rule:nonzero;"/>
+        <path d="M1125.1,8L1151.8,34.7L1157.2,66.8L1167.9,66.8L1173.2,34.7L1200,8L1200,2.7L1125.1,2.7L1125.1,8Z" style="fill:rgb(181,181,181);fill-rule:nonzero;"/>
+        <path d="M5.4,2.7L5.4,8L42.8,34.7L124.2,210.3L134.2,210.3L164.6,144.7L98.7,2.7L5.4,2.7Z" style="fill:rgb(181,181,181);fill-rule:nonzero;"/>
+        <path d="M469.1,11.6L469.1,0C406.2,4 356.7,43 356.7,106.5C356.7,170 406.1,209 469.1,213L469.1,201.4C441.7,194.9 420.9,163.1 420.9,106.5C420.9,49.9 441.7,18 469.1,11.6Z" style="fill:rgb(181,181,181);fill-rule:nonzero;"/>
+        <path d="M602.8,106.5C602.8,43 553.4,4 490.5,0L490.5,11.6C517.9,18.1 538.7,49.9 538.7,106.5C538.7,163.1 517.9,195 490.5,201.4L490.5,213C553.4,209 602.8,170 602.8,106.5Z" style="fill:rgb(181,181,181);fill-rule:nonzero;"/>
+        <path d="M779.4,11.6L779.4,0C716.5,4 667,43 667,106.5C667,170 716.5,209 779.4,213L779.4,201.4C752,194.9 731.2,163.1 731.2,106.5C731.2,49.9 752,18 779.4,11.6Z" style="fill:rgb(181,181,181);fill-rule:nonzero;"/>
+        <path d="M800.8,201.4L800.8,213C863.7,209 913.2,170 913.2,106.5C913.2,43 863.8,4 800.8,0L800.8,11.6C828.2,18 849,49.9 849,106.5C849,163.1 828.2,195 800.8,201.4Z" style="fill:rgb(181,181,181);fill-rule:nonzero;"/>
+    </g>
+</svg>

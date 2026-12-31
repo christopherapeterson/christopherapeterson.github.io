@@ -6,18 +6,20 @@
     <title>MoonFab | No Average Agency</title>
     <meta
       name="description"
-      content="Landing pages for MoonFab’s Google Ads campaigns, tailored to the people searching for MoonShade."
+      content="I built a series of landing pages for MoonFab’s Google Ads campaigns, each showing how the MoonShade awning fits a different kind of trip."
     />
     <meta property="og:title" content="MoonFab | No Average Agency" />
     <meta
       property="og:description"
-      content="Landing pages for MoonFab’s Google Ads campaigns, tailored to the people searching for MoonShade."
+      content="I built a series of landing pages for MoonFab’s Google Ads campaigns, each showing how the MoonShade awning fits a different kind of trip."
     />
     <link rel="icon" href="/images/favicon.png" />
     <link rel="apple-touch-icon" href="/images/webclip.png" />
     <link rel="stylesheet" href="/css/design.webflow.css" />
     <link rel="stylesheet" href="/css/agency.css" />
+    <link rel="stylesheet" href="/css/case-studies.css" />
     <script src="/js/agency.js" defer></script>
+    <script src="/js/case-studies.js" defer></script>
   </head>
   <body class="body project-page">
     <div class="page-wrapper" id="top">
@@ -50,7 +52,7 @@
                     <a class="nav-link" href="/#work">Work</a>
                   </li>
                   <li class="nav-li">
-                    <a class="nav-link" href="/#contact">Contact</a>
+                    <a class="nav-link" href="#contact">Contact</a>
                   </li>
                 </ul>
               </nav>
@@ -67,73 +69,69 @@
           </div>
         </div>
       </div>
-      <main class="main-wrapper">
-        <section class="section-project-hero page-padding section-spacing">
-          <div class="container-xlarge flex-vertical-center">
-            <div class="w-layout-hflex project-hero-container">
-              <div class="w-layout-vflex project-hero-heading-container">
-                <div class="tagline animate-scroll-grow-1st">Projects</div>
-                <h1 class="h1-heading-xlarge animate-scroll-grow-2nd">
-                  MoonFab
-                </h1>
-                <div class="tags-container">
-                  <div class="work-tag">Webflow</div>
-                  <div class="work-tag">CRO</div>
-                  <div class="work-tag">Google Ads</div>
-                </div>
-              </div>
-              <img
-                alt="MoonShade landing pages for MoonFab’s Google Ads"
-                class="project-hero-img project-illustration"
-                src="/images/Moonfab-Website-build.png"
-                width="600" height="500"
-              />
+      <main class="case-book">
+        <article class="case case-moonfab" id="moonfab" aria-labelledby="moonfab-title">
+          <header class="case-intro">
+            <div class="case-heading">
+              <h1 id="moonfab-title">MoonFab</h1>
+              <nav class="case-pager" aria-label="Browse projects">
+                <a href="/projects/noona/" aria-label="Previous project, Noona"><img src="/images/service-arrow.svg" class="arrow-left" alt="" width="33" height="20"></a>
+                <span>03 / 09</span>
+                <a href="/projects/pushground/" aria-label="Next project, Pushground"><img src="/images/service-arrow.svg" class="arrow-right" alt="" width="33" height="20"></a>
+              </nav>
             </div>
-          </div>
-        </section>
-        <section class="section-project-overview page-padding section-spacing">
-          <div class="container-xlarge flex-vertical-center">
-            <div class="max-width-full">
-              <h2 class="h2-heading-large text-color-muted">Project Overview</h2>
-              <p class="project-decription">
-                I built a series of Webflow landing pages for MoonFab’s Google Ads
-                campaigns. Each page picked up where the ad left off, showing that
-                audience how MoonShade works and what comes with it.
-              </p>
-            </div>
-            <div class="max-width-full margin-top margin-large">
-              <h2 class="h2-heading-large text-color-muted">Final Outcome</h2>
-              <p class="project-decription">
-                The pages brought product photos, setup instructions and specifications
-                together with a direct path to purchase. Matching each page to its ad
-                helped MoonFab lower its cost per click.
-              </p>
-            </div>
-          </div>
-        </section>
-        <div class="section-cta section-spacing page-padding" id="contact">
-          <div class="container-large contact-flex-container">
-            <div class="f50">
-              <h2 class="h2-heading-large">Interested in working together?</h2>
-            </div>
-            <div class="f50">
-              <p class="contact-p">
-                If you are interested in partnering together, have any questions
-                or would just like to grab a beer, shoot us an email with the
-                button below.
-              </p>
-              <div class="button-border margin-top margin-medium">
-                <a
-                  class="button-primary w-button"
-                  id="contact-button"
-                  href="mailto:noaverageagency@gmail.com?subject=Let's%20get%20down%20to%20business!"
-                  >Contact</a
-                >
+            <p>I built a series of landing pages for MoonFab’s Google Ads campaigns, each showing how the MoonShade awning fits a different kind of trip.</p>
+          </header>
+          <div class="case-hero" aria-hidden="true">
+            <div class="case-poster">
+              <img class="case-background" src="/images/moonfab-cover.webp" fetchpriority="high" alt="">
+              <div class="case-brand">
+                <img src="/images/studies/moonfab.svg" alt="">
               </div>
             </div>
           </div>
-        </div>
+          <div class="case-breakdown">
+            <section class="case-story">
+              <h2>Long story short</h2>
+              <p>Someone arriving from an ad for a vehicle awning wants to see how it attaches, how much shade it provides and what they’ll need to pack. The order of those questions depends on the trip.</p>
+              <p>I built each page in Webflow around the use case in the ad. Product photography shows the awning in context, followed by setup instructions, specifications and a clear way to buy it.</p>
+              <p>Matching the landing page more closely to the search and the ad helped MoonFab lower its cost per click.</p>
+            </section>
+            <div class="case-scope">
+              <div>
+                <h2>Services</h2>
+                <ul><li>Landing page design</li><li>Conversion optimization</li><li>Paid search</li></ul>
+              </div>
+              <div>
+                <h2>Tools</h2>
+                <ul><li>Webflow</li><li>Google Ads</li></ul>
+              </div>
+            </div>
+          </div>
+          <section class="case-gallery" aria-labelledby="moonfab-work">
+            <h2 id="moonfab-work">Campaign landing pages</h2>
+            <div class="case-images">
+              <figure>
+                <a class="case-example screen" href="/images/Moonfab-Website-build.png" aria-label="Enlarge MoonShade landing pages with the awning in use, mounting options and setup instructions">
+                  <img loading="lazy" src="/images/Moonfab-Website-build.png" alt="MoonShade landing pages with the awning in use, mounting options and setup instructions">
+                </a>
+                <figcaption>The pages take a shopper from seeing MoonShade in the field to checking how it mounts to a vehicle.</figcaption>
+              </figure>
+            </div>
+          </section>
+        </article>
+        <nav class="case-continue" aria-label="More projects">
+          <a class="case-index" href="/#work"><img src="/images/service-arrow.svg" class="arrow-left" alt="" width="33" height="20"> All projects</a>
+          <a class="case-next" href="/projects/pushground/">
+            <span>Next project</span>
+            Pushground <img src="/images/service-arrow.svg" class="arrow-right" alt="" width="33" height="20">
+          </a>
+        </nav>
       </main>
+      <section class="case-contact" id="contact">
+        <h2>Interested in working together?</h2>
+        <a href="mailto:noaverageagency@gmail.com?subject=Let%27s%20get%20down%20to%20business!" id="contact-button">Let’s talk <span aria-hidden="true">↗</span></a>
+      </section>
       <footer id="footer" class="agency-footer" aria-label="Agency information">
         <div class="agency-footer-inner">
           <div class="agency-footer-main">

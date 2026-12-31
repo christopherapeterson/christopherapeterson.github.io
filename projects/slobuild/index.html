@@ -6,18 +6,20 @@
     <title>SLOBuild | No Average Agency</title>
     <meta
       name="description"
-      content="As an up-and-coming construction company, SLOBuild needed a stronger digital presence and help to generate new business. Their existing brand lacked visibility online, making it harder to attract the right clients in their area."
+      content="I designed a website for a San Luis Obispo contractor that puts finished projects, local experience and a direct way to get in touch in one place."
     />
     <meta property="og:title" content="SLOBuild | No Average Agency" />
     <meta
       property="og:description"
-      content="As an up-and-coming construction company, SLOBuild needed a stronger digital presence and help to generate new business. Their existing brand lacked visibility online, making it harder to attract the right clients in their area."
+      content="I designed a website for a San Luis Obispo contractor that puts finished projects, local experience and a direct way to get in touch in one place."
     />
     <link rel="icon" href="/images/favicon.png" />
     <link rel="apple-touch-icon" href="/images/webclip.png" />
     <link rel="stylesheet" href="/css/design.webflow.css" />
     <link rel="stylesheet" href="/css/agency.css" />
+    <link rel="stylesheet" href="/css/case-studies.css" />
     <script src="/js/agency.js" defer></script>
+    <script src="/js/case-studies.js" defer></script>
   </head>
   <body class="body project-page">
     <div class="page-wrapper" id="top">
@@ -50,7 +52,7 @@
                     <a class="nav-link" href="/#work">Work</a>
                   </li>
                   <li class="nav-li">
-                    <a class="nav-link" href="/#contact">Contact</a>
+                    <a class="nav-link" href="#contact">Contact</a>
                   </li>
                 </ul>
               </nav>
@@ -67,96 +69,75 @@
           </div>
         </div>
       </div>
-      <main class="main-wrapper">
-        <section class="section-project-hero page-padding section-spacing">
-          <div class="container-xlarge flex-vertical-center">
-            <div class="w-layout-hflex project-hero-container">
-              <div class="w-layout-vflex project-hero-heading-container">
-                <div class="tagline animate-scroll-grow-1st">Projects</div>
-                <h1 class="h1-heading-xlarge animate-scroll-grow-2nd">
-                  SLOBuild
-                </h1>
-                <div class="tags-container">
-                  <div class="work-tag animate-scroll-grow-1st">
-                    <div>Web Design</div>
-                  </div>
-                  <div class="work-tag animate-scroll-grow-2nd">
-                    <div>Local SEO</div>
-                  </div>
-                </div>
-              </div>
-              <img
-                alt="SLOBuild website design"
-                class="project-hero-img animate-scroll-grow-3rd"
-                src="/images/slobuild-cover.webp"
-              />
+      <main class="case-book">
+        <article class="case case-slobuild" id="slobuild" aria-labelledby="slobuild-title">
+          <header class="case-intro">
+            <div class="case-heading">
+              <h1 id="slobuild-title">SLOBuild</h1>
+              <nav class="case-pager" aria-label="Browse projects">
+                <a href="/projects/makermade/" aria-label="Previous project, MakerMade"><img src="/images/service-arrow.svg" class="arrow-left" alt="" width="33" height="20"></a>
+                <span>01 / 09</span>
+                <a href="/projects/noona/" aria-label="Next project, Noona"><img src="/images/service-arrow.svg" class="arrow-right" alt="" width="33" height="20"></a>
+              </nav>
             </div>
-            <div class="max-width-large"></div>
-          </div>
-        </section>
-        <section class="section-project-overview page-padding section-spacing">
-          <div class="container-xlarge flex-vertical-center">
-            <div class="max-width-full">
-              <h2 class="h2-heading-large text-color-muted">
-                Project Overview
-              </h2>
-              <p class="project-decription">
-                As an up-and-coming construction company, SLOBuild needed a
-                stronger digital presence and help to generate new business.
-                Their existing brand lacked visibility online, making it harder
-                to attract the right clients in their area.
-              </p>
-            </div>
-            <div
-              class="w-layout-layout quick-stack-2 wf-layout-layout"
-              id="w-node-_7f445c18-9c9d-9dde-aa8e-d3c9dca31b84-03cb21b2"
-            >
-              <div class="w-layout-cell">
-                <img
-                  alt="SLOBuild website"
-                  class="image-2 animate-scroll-grow-1st"
-                  loading="lazy"
-                  src="/images/slobuild-project-1.webp"
-                  width="600"
-                />
-              </div>
-            </div>
-            <div class="max-width-full">
-              <h2 class="h2-heading-large text-color-muted">Final Outcome</h2>
-              <p class="project-decription">
-                We designed a distinctive, conversion-focused website that
-                positioned SLOBuild as a trusted local expert, built not just to
-                look good, but to bring in real leads. Alongside the redesign,
-                we helped them implement local SEO strategies to boost
-                visibility in search and map listings, helping the new company
-                get found.<br />
-              </p>
-            </div>
-          </div>
-        </section>
-        <div class="section-cta section-spacing page-padding" id="contact">
-          <div class="container-large contact-flex-container">
-            <div class="f50">
-              <h2 class="h2-heading-large">Interested in working together?</h2>
-            </div>
-            <div class="f50">
-              <p class="contact-p">
-                If you are interested in partnering together, have any questions
-                or would just like to grab a beer, shoot us an email with the
-                button below.
-              </p>
-              <div class="button-border margin-top margin-medium">
-                <a
-                  class="button-primary w-button"
-                  id="contact-button"
-                  href="mailto:noaverageagency@gmail.com?subject=Let's%20get%20down%20to%20business!"
-                  >Contact</a
-                >
+            <p>I designed a website for a San Luis Obispo contractor that puts finished projects, local experience and a direct way to get in touch in one place.</p>
+          </header>
+          <div class="case-hero" aria-hidden="true">
+            <div class="case-poster">
+              <img class="case-background" src="/images/studies/slo-hills.webp" fetchpriority="high" alt="">
+              <div class="case-brand">
+                <img src="/images/studies/slobuild.png" alt="">
               </div>
             </div>
           </div>
-        </div>
+          <div class="case-breakdown">
+            <section class="case-story">
+              <h2>Long story short</h2>
+              <p>For a new construction company, a homeowner’s first question is often a local one. Has this team done work like mine, somewhere near me? SLOBuild needed to show that experience to people who had never heard of the company.</p>
+              <p>I led with the contractor and the places he works. The portfolio pairs photographs with short descriptions of what changed, down to the new windows and siding on a remodel in Pismo Beach.</p>
+              <p>I also worked on local SEO so prospective clients could find SLOBuild in search and on maps. From the first page, a visitor can call the contractor or look through the work before getting in touch.</p>
+            </section>
+            <div class="case-scope">
+              <div>
+                <h2>Services</h2>
+                <ul><li>Web design</li><li>Local SEO</li><li>Portfolio design</li></ul>
+              </div>
+              <div>
+                <h2>Deliverables</h2>
+                <ul><li>Homepage</li><li>Project portfolio</li><li>Contact flow</li></ul>
+              </div>
+            </div>
+          </div>
+          <section class="case-gallery" aria-labelledby="slobuild-work">
+            <h2 id="slobuild-work">The website</h2>
+            <div class="case-images">
+              <figure>
+                <a class="case-example screen" href="/images/slobuild-project-1.webp" aria-label="Enlarge SLOBuild homepage and commercial remodel portfolio">
+                  <img loading="lazy" src="/images/slobuild-project-1.webp" alt="SLOBuild homepage and commercial remodel portfolio">
+                </a>
+                <figcaption>The contractor introduction and a project at The Tides Inn &amp; Cottages in Pismo Beach.</figcaption>
+              </figure>
+              <figure>
+                <a class="case-example photo" href="/images/slobuild-cover.webp" aria-label="Enlarge SLOBuild’s homepage displayed on a laptop">
+                  <img loading="lazy" src="/images/slobuild-cover.webp" alt="SLOBuild’s homepage displayed on a laptop">
+                </a>
+                <figcaption>The opening screen pairs oversized type with a construction detail.</figcaption>
+              </figure>
+            </div>
+          </section>
+        </article>
+        <nav class="case-continue" aria-label="More projects">
+          <a class="case-index" href="/#work"><img src="/images/service-arrow.svg" class="arrow-left" alt="" width="33" height="20"> All projects</a>
+          <a class="case-next" href="/projects/noona/">
+            <span>Next project</span>
+            Noona <img src="/images/service-arrow.svg" class="arrow-right" alt="" width="33" height="20">
+          </a>
+        </nav>
       </main>
+      <section class="case-contact" id="contact">
+        <h2>Interested in working together?</h2>
+        <a href="mailto:noaverageagency@gmail.com?subject=Let%27s%20get%20down%20to%20business!" id="contact-button">Let’s talk <span aria-hidden="true">↗</span></a>
+      </section>
       <footer id="footer" class="agency-footer" aria-label="Agency information">
         <div class="agency-footer-inner">
           <div class="agency-footer-main">
