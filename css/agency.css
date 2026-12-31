@@ -316,12 +316,14 @@ html.has-dot-cursor, html.has-dot-cursor * { cursor: none !important; }
   .project-hero-heading-container .h1-heading-xlarge { font-size: min(3em, 9.7vw); }
 }
 
+/* Match the black background of the animated hand, including before it loads. */
+.section-cta-2, .agency-footer { --dark: #000; }
 .agency-footer {
-  background: #101110;
+  background-color: var(--dark);
   color: #f5f4ee;
-  border-top: 1px solid #353633;
   padding: clamp(2rem, 5vw, 5rem) clamp(1.25rem, 5vw, 5rem) 1rem;
 }
+.home-page .agency-footer { padding-top: 0; }
 .agency-footer-inner { max-width: 76rem; margin-inline: auto; }
 .agency-footer-main {
   display: flex;
@@ -349,7 +351,6 @@ html.has-dot-cursor, html.has-dot-cursor * { cursor: none !important; }
   margin: 0;
   font: normal .9375rem/1.5 Poppins, sans-serif;
 }
-.agency-footer-contact strong { font: 700 1.15rem/1.2 LemonMilk, sans-serif; }
 .agency-footer-contact > span { color: #bcbdb6; margin-bottom: .5rem; }
 .agency-footer-contact a {
   text-decoration: underline;
