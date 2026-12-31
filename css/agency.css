@@ -129,7 +129,7 @@ html.has-dot-cursor, html.has-dot-cursor * { cursor: none !important; }
 
 /* Past projects */
 #work {
-  --light: #f8f9fa;
+  --light: #f2f4f6;
   --gallery-width: min(92vw, 90rem);
   padding-top: clamp(3rem, 4.5vw, 4.75rem);
   background: var(--light);
@@ -142,13 +142,11 @@ html.has-dot-cursor, html.has-dot-cursor * { cursor: none !important; }
 }
 #work .project-logos { margin-block: clamp(1.5rem, 3vw, 3rem); }
 .work-grid {
-  --rim: clamp(4px, .48vw, 7px);
-  --radius: clamp(10px, 1vw, 14px);
-  --inset: clamp(8px, .9vw, 14px);
+  --inset: clamp(10px, 1.2vw, 18px);
   display: grid;
   width: var(--gallery-width);
   margin-inline: auto;
-  gap: clamp(10px, 1vw, 16px);
+  gap: clamp(12px, 1.5vw, 22px);
   grid-template-columns: repeat(2, minmax(0, 1fr));
   /* Interleave the two columns so Tab and the mobile layout follow reading order. */
   grid-template-rows: 3fr 33fr 14fr 26fr 14fr 23fr 22fr 14fr 38fr;
@@ -157,13 +155,9 @@ html.has-dot-cursor, html.has-dot-cursor * { cursor: none !important; }
 .work-grid::before { content: ""; grid-area: 1 / 2; }
 .work-tile {
   grid-row: span 2;
-  container-type: inline-size;
   position: relative;
   min-height: 0;
-  border: var(--rim) solid white;
-  border-radius: calc(var(--radius) + var(--rim));
-  background: white;
-  box-shadow: 0 0 0 1px #15182112, 0 2px 4px #1518211a, 0 6px 16px -6px #15182121;
+  border-radius: clamp(12px, 1.35vw, 20px);
   scroll-margin-top: 1.5rem;
 }
 .work-tile:last-child { grid-row: span 1; }
@@ -171,15 +165,8 @@ html.has-dot-cursor, html.has-dot-cursor * { cursor: none !important; }
   position: absolute;
   inset: 0;
   overflow: hidden;
-  border-radius: var(--radius);
-  background: #eee;
-}
-.work-art::after {
-  content: "";
-  position: absolute;
-  inset: 0;
   border-radius: inherit;
-  box-shadow: inset 0 0 0 1px #1417191a;
+  background: #e6e8eb;
 }
 .work-art img {
   display: block;
@@ -187,26 +174,40 @@ html.has-dot-cursor, html.has-dot-cursor * { cursor: none !important; }
   height: 100%;
   object-fit: cover;
 }
-/* Keep embedded wordmarks and the Noona result clear of the crop. */
+/* Keep embedded wordmarks clear of the crop. */
 .work-slobuild img, .work-noona img, .work-algofy img {
   object-position: left center;
   transform-origin: left center;
 }
-.work-outdoors img { object-position: 38% center; }
-.work-result {
-  position: absolute;
-  left: 6.3%;
-  top: 43%;
-  color: #232122;
-  font: 400 3.5cqw/1.3 Poppins, sans-serif;
-  letter-spacing: -.04em;
+.work-outdoors img { object-position: 68% center; }
+.work-makermade img { object-position: center 61%; }
+
+/* Layer the original landing page graphics so the panels float above the laptop. */
+.work-pushground .work-art {
+  background: linear-gradient(155deg, white 30%, #f6f6f7 76%, #e9eaec);
 }
-.work-result strong {
-  display: block;
-  margin: .03em 0 .2em -.035em;
-  font: 700 9.6cqw/.94 LemonMilk, sans-serif;
-  color: #365fe7;
-  letter-spacing: -.055em;
+.work-pushground img {
+  position: absolute;
+  height: auto;
+}
+.work-pushground .campaign-brand {
+  top: 7.5%;
+  left: 5%;
+  width: 38%;
+}
+.work-pushground .campaign-laptop {
+  width: 62%;
+  top: 6%;
+  right: -4%;
+  transform: rotate(3deg);
+  filter: drop-shadow(0 10px 12px #14172015);
+}
+.work-pushground .campaign-panels {
+  width: 83%;
+  top: 18%;
+  left: 12%;
+  transform: rotate(4deg);
+  filter: drop-shadow(0 7px 10px #1417200d);
 }
 .work-labels {
   position: absolute;
@@ -250,7 +251,7 @@ html.has-dot-cursor, html.has-dot-cursor * { cursor: none !important; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .work-tile::after { transition: opacity 180ms ease; }
   .work-art img { transition: scale 550ms cubic-bezier(.2,.7,.2,1); }
-  .work-tile:hover img { scale: 1.035; }
+  .work-tile:hover img:not(.campaign-brand, .campaign-laptop) { scale: 1.035; }
 }
 @media (max-width: 740px) {
   .work-labels span { padding-inline: .38em; }
