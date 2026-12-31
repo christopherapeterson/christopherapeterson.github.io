@@ -88,7 +88,7 @@
 .case-book a:hover .arrow-right { translate: 4px; }
 .case-book a:hover .arrow-left { translate: -4px; }
 
-/* Logo and photograph are independent so the brand stays crisp across crops. */
+/* The wordmark stays independent of the poster artwork at every size. */
 .case-hero, .case-breakdown, .case-images {
   background: #fff;
   border-block: var(--line);
@@ -104,19 +104,21 @@
   border-radius: var(--radius);
   background: var(--ink);
 }
-.case-background, .case-poster::after {
+.case-background, .case-background + .case-brand::before {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   z-index: -2;
+}
+.case-background {
   object-fit: cover;
   object-position: var(--crop, center);
 }
-.case-poster::after {
+.case-background + .case-brand::before {
   content: '';
   z-index: -1;
-  background: var(--shade, linear-gradient(165deg, #0003 0%, #0006 45%, #000b 100%));
+  background: var(--shade, transparent);
 }
 .case-brand {
   width: var(--logo, 44%);
@@ -133,25 +135,46 @@
 }
 .case-slobuild {
   --logo: 19%;
-  --ink: #262918;
-  --crop: 54% 60%;
-  --shade: linear-gradient(#13171460, #15170797 54%, #111406c9);
+  --ink: #112339;
   --tone: #e2e6e9;
 }
+.case-slobuild .case-poster {
+  --grid: clamp(16px, 2.1vw, 32px);
+  background-image:
+    linear-gradient(#bcdcff12 1px, transparent 1px),
+    linear-gradient(90deg, #bcdcff12 1px, transparent 1px),
+    radial-gradient(ellipse at 40% 0%, #375d80, transparent 92%);
+  background-size: var(--grid) var(--grid), var(--grid) var(--grid), cover;
+  background-position: center;
+}
+/* Extended construction lines around the builder's set square. */
+.case-slobuild .case-poster::before, .case-slobuild .case-poster::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border: 1px solid #c7e4ff55;
+}
+.case-slobuild .case-poster::before {
+  inset: 18% -1px;
+  background: linear-gradient(45deg, transparent 49.9%, #c7e4ff55 50%, transparent 50.1%);
+}
+.case-slobuild .case-poster::after { inset: -1px 36%; }
 .case-noona {
-  --ink: #070e3e;
-  --logo: 34%;
+  --ink: #2141cf;
+  --logo: 40%;
   --tone: #e3e9fd;
-  --shade: linear-gradient(105deg, #0a1755 1%, #182f95ee 34%, #2143bc65 71%, #06154855);
 }
-.case-noona .case-background {
-  width: 127%;
-  max-width: none;
-  left: -25%;
-  transform: rotate(-12deg) scale(1.23);
-  object-position: center 54%;
+/* Two opposing curves echo the two halves of Noona's symbol. */
+.case-noona .case-poster {
+  background-image:
+    radial-gradient(ellipse 60% 100% at -14% -48%,
+      #132aaf 44%, #3163fc 77%, #75baff 94%, #c4f5ff 99.7%, #75bcff 100%, transparent 102%),
+    radial-gradient(ellipse 60% 100% at 114% 148%,
+      #241dbd 40%, #4941f0 73%, #847dff 92%, #ccc4ff 99.7%, #887aff 100%, transparent 102%),
+    radial-gradient(ellipse 68% 112% at -15% -52%, #264afb 74%, #1524ae 99%, transparent 100%),
+    radial-gradient(ellipse 68% 112% at 115% 152%, #2923ce 74%, #170f90 99%, transparent 100%),
+    linear-gradient(140deg, #0d1bb1 15%, #2442db 54%, #6382ff 78%, #bbbaff);
 }
-.case-noona .case-brand { justify-self: start; margin-left: 9%; }
 .case-moonfab {
   --ink: #2b251d;
   --logo: 42%;
@@ -160,35 +183,40 @@
   --tone: #e9e5dc;
 }
 .case-pushground {
-  --ink: #120a0e;
+  --ink: #c10a18;
   --logo: 54%;
-  --shade: linear-gradient(160deg, #0a080b71, #290909b8 52%, #110505ef);
   --tone: #f4e8e5;
 }
-.case-pushground .case-background { object-position: center 60%; }
-.case-pushground .case-brand { transform: translateY(105%); }
+.case-pushground .case-poster {
+  background-image:
+    radial-gradient(ellipse at center, #9e0011 5%, transparent 70%),
+    repeating-linear-gradient(123deg, #ffb19c55 0%, #ff413020 .5%, transparent 5%, #48010a55 9%),
+    linear-gradient(140deg, #650013, #ff301c 31%, #d00513 67%, #5e0016);
+}
 .case-analytics {
   --ink: #08080a;
   --logo: 41%;
-  --shade: linear-gradient(145deg, #0009, #0002 70%);
   --tone: #e0e3ec;
 }
 .case-analytics .case-background { object-position: 50% 48%; }
 .case-analytics .case-brand { place-self: start; margin: 9% 0 0 8%; }
 .case-algofy {
-  --ink: #120f13;
-  --logo: 37%;
-  --shade: linear-gradient(128deg, #100c12ee 5%, #120e15b8 43%, #3a0b1e50);
+  --ink: #f5f4f3;
+  --logo: 38%;
   --tone: #ece9ec;
 }
-.case-algofy .case-background {
-  width: 137%;
-  left: 0;
-  max-width: none;
-  object-position: right bottom;
-  transform: scale(1.12);
+.case-algofy .case-poster {
+  --rings: #c8c6c4 0, #eeeceb 2px, #fdfdfd 11px, #fff 12px;
+  background-image:
+    radial-gradient(ellipse, #faf9f8 28%, transparent 74%),
+    linear-gradient(90deg, transparent 24%, #faf9f8 49% 51%, transparent 76%),
+    repeating-radial-gradient(circle at 0 100%, var(--rings)),
+    repeating-radial-gradient(circle at 100% 0, var(--rings));
+  background-size: cover, cover, 50% 100%, 50% 100%;
+  background-position: center, center, left, right;
+  background-repeat: no-repeat;
 }
-.case-algofy .case-brand { justify-self: start; margin-left: 9%; }
+.case-algofy .case-brand img { filter: none; }
 .case-outdoors {
   --ink: #0d1f28;
   --logo: 37%;
@@ -390,9 +418,8 @@ html:has(.case-viewer[open]) { overflow: hidden; }
   .case-poster { aspect-ratio: 1.42; }
   .case-brand { width: calc(var(--logo) * 1.3); }
   .case-slobuild .case-brand { width: 32%; }
-  .case-noona .case-brand, .case-outdoors .case-brand, .case-algofy .case-brand { margin-left: 7%; }
-  .case-noona .case-background { width: 155%; left: -45%; }
-  .case-pushground .case-background { object-position: 64% center; }
+  .case-slobuild .case-poster::after { inset-inline: 28%; }
+  .case-outdoors .case-brand { margin-left: 7%; }
   .case-brand span { font-size: clamp(.5rem, 1.9vw, .7rem); }
   .case-breakdown { grid-template-columns: 100%; }
   .case-scope { border-left: 0; border-top: var(--line); }
