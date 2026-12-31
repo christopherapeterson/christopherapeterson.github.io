@@ -40,7 +40,6 @@ if (typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.show
       const original = link.querySelector('img');
       image.src = link.href;
       image.alt = original.alt;
-      viewer.style.setProperty('--tone', getComputedStyle(link).backgroundColor);
       viewer.querySelector('p').textContent = link.nextElementSibling.textContent;
       if (cursor) viewer.append(cursor);
       viewer.showModal();
