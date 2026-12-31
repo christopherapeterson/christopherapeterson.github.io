@@ -1,22 +1,55 @@
-const menuButton = document.querySelector('.menu-button');
-const nav = document.querySelector('#site-nav');
+function installNavigation() {
+  const nav = document.querySelector('#site-nav');
+  const header = nav.closest('.navbar-logo-left');
+  const button = header.querySelector('.menu-button');
+  const compact = matchMedia('(max-width: 991px)');
 
-function setMenu(open) {
-  nav.classList.toggle('is-open', open);
-  menuButton.setAttribute('aria-expanded', String(open));
+  // Tab from the open toggle directly into the links, in reading order.
+  nav.before(button);
+  nav.setAttribute('aria-label', 'Main');
+  for (const link of nav.querySelectorAll('.nav-link')) {
+    const label = link.textContent.trim();
+    const word = document.createElement('span');
+    word.className = 'nav-word';
+    word.setAttribute('aria-hidden', 'true');
+    link.setAttribute('aria-label', label);
+    Array.from(label).forEach((letter, index) => {
+      const glyph = document.createElement('span');
+      glyph.textContent = letter;
+      glyph.style.setProperty('--letter', index);
+      word.append(glyph);
+    });
+    link.replaceChildren(word);
+  }
+
+  function setMenu(open, animate = false) {
+    header.classList.toggle('menu-motion', animate);
+    nav.classList.toggle('is-open', open);
+    nav.inert = compact.matches && !open;
+    button.setAttribute('aria-expanded', String(open));
+  }
+
+  setMenu(false);
+  compact.addEventListener('change', () => setMenu(false));
+  button.addEventListener('click', event => {
+    setMenu(!nav.classList.contains('is-open'), event.detail > 0);
+  });
+  document.addEventListener('click', event => {
+    if (!nav.classList.contains('is-open') || button.contains(event.target)) return;
+    if (!nav.contains(event.target) || event.target.closest('a')) setMenu(false, event.detail > 0);
+  });
+  document.addEventListener('focusin', event => {
+    if (nav.classList.contains('is-open') && !header.contains(event.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+      setMenu(false);
+      button.focus();
+    }
+  });
 }
 
-menuButton.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
-nav.addEventListener('click', () => setMenu(false));
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && nav.classList.contains('is-open')) {
-    setMenu(false);
-    menuButton.focus();
-  }
-});
-document.addEventListener('click', (event) => {
-  if (!event.target.closest('.navbar-wrapper')) setMenu(false);
-});
+installNavigation();
 
 function installDotCursor() {
   const mouseAvailable = matchMedia('(any-hover: hover) and (any-pointer: fine) and (forced-colors: none)');

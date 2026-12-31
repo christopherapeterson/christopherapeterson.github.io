@@ -392,12 +392,12 @@ html:has(.case-viewer[open]) { overflow: hidden; }
 }
 @media (max-width: 740px) {
   .project-page .page-wrapper { margin: .6rem; }
-  .project-page .navbar-logo-left-container.shadow-three {
-    padding: 1.25rem var(--gutter) 0;
+  .project-page .navbar-logo-left {
+    --menu-top: 1.25rem;
+    --menu-inset: var(--gutter);
   }
   .project-page .logo-text { font-size: .92rem; }
   .project-page .navbar-brand .image { width: 1.1rem; }
-  .project-page .navbar-wrapper .menu-button { margin-right: -.55rem; }
   .case-intro { padding-block: 5.9rem 1.75rem; }
   .case + .case .case-intro { padding-top: 2.5rem; }
   .case-heading { gap: .2rem; }
