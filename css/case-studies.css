@@ -238,7 +238,7 @@
 }
 .case-images {
   display: grid;
-  grid-template-columns: var(--columns, 1fr 1fr);
+  grid-template-columns: 1fr 1fr;
   gap: clamp(12px, 1.5vw, 22px);
 }
 .case-images figure { min-width: 0; }
@@ -265,12 +265,8 @@
   object-fit: contain;
   padding: 2%;
 }
-.case-example.photo img { object-fit: cover; padding: 0; }
 .case-images figure:only-child .case-example { height: min(58vw, 47rem); }
 .case-images figure:only-child img { padding: 0; }
-.case-blackstrap { --columns: 38fr 62fr; }
-.case-makermade { --columns: 61fr 39fr; }
-.case-slobuild .case-example, .case-algofy .case-example { height: auto; aspect-ratio: 4 / 3; }
 
 .case-continue {
   margin-inline: var(--gutter);
