@@ -3,6 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      // The Analytics story and its gallery used to be anchors on this page.
+      function followAnalyticsLink() {
+        const hash = location.hash;
+        if (['#analytics', '#analytics-title', '#analytics-work'].includes(hash)) {
+          location.replace('/projects/pushground-analytics/' + location.search + (hash === '#analytics' ? '' : hash));
+        }
+      }
+      followAnalyticsLink();
+      window.addEventListener('hashchange', followAnalyticsLink);
+    </script>
     <title>Pushground | No Average Agency</title>
     <meta
       name="description"
@@ -77,7 +88,7 @@
               <nav class="case-pager" aria-label="Browse projects">
                 <a href="/projects/moonfab/" aria-label="Previous project, MoonFab"><img src="/images/service-arrow.svg" class="arrow-left" alt="" width="33" height="20"></a>
                 <span>04 / 09</span>
-                <a href="/projects/pushground/#analytics" aria-label="Next project, Pushground Analytics"><img src="/images/service-arrow.svg" class="arrow-right" alt="" width="33" height="20"></a>
+                <a href="/projects/pushground-analytics/" aria-label="Next project, Pushground Analytics"><img src="/images/service-arrow.svg" class="arrow-right" alt="" width="33" height="20"></a>
               </nav>
             </div>
             <h1 id="pushground-title">Pushground</h1>
@@ -96,7 +107,6 @@
               <p>Pushground competes with other ad networks for the same advertisers. The old site made it hard to tell what the network offered or where to start.</p>
               <p>I worked on the brand positioning and rebuilt the site in Webflow. I organized the navigation around the ad formats buyers were looking for and made the next step, launching a campaign, visible from the homepage.</p>
               <p>We carried that structure into the multilingual pages and search strategy. Organic traffic grew by more than 1,000%.</p>
-              <a class="case-jump" href="#analytics">See Pushground Analytics <span aria-hidden="true">↓</span></a>
             </section>
             <div class="case-scope">
               <div>
@@ -113,12 +123,6 @@
             <h2 id="pushground-work">The advertiser experience</h2>
             <div class="case-images">
               <figure>
-                <a class="case-example photo" href="/images/pushground-website-laptop.webp" aria-label="Enlarge Pushground homepage with the Advertise menu open on a laptop">
-                  <img loading="lazy" src="/images/pushground-website-laptop.webp" alt="Pushground homepage with the Advertise menu open on a laptop">
-                </a>
-                <figcaption>The original homepage, with the ad format menu open.</figcaption>
-              </figure>
-              <figure>
                 <a class="case-example screen" href="/images/Pushground---Website-build-SEO.png" aria-label="Enlarge Pushground website, campaign controls and organic search performance">
                   <img loading="lazy" src="/images/Pushground---Website-build-SEO.png" alt="Pushground website, campaign controls and organic search performance">
                 </a>
@@ -127,62 +131,11 @@
             </div>
           </section>
         </article>
-        <article class="case case-analytics" id="analytics" aria-labelledby="analytics-title">
-          <header class="case-intro">
-            <div class="case-heading">
-              <a class="tagline" href="/#work">Past projects</a>
-              <nav class="case-pager" aria-label="Browse projects">
-                <a href="/projects/pushground/" aria-label="Previous project, Pushground"><img src="/images/service-arrow.svg" class="arrow-left" alt="" width="33" height="20"></a>
-                <span>05 / 09</span>
-                <a href="/projects/algofy/" aria-label="Next project, Algofy"><img src="/images/service-arrow.svg" class="arrow-right" alt="" width="33" height="20"></a>
-              </nav>
-            </div>
-            <h2 id="analytics-title">Pushground Analytics</h2>
-            <p>I built reporting for Pushground that connects ad spend to signups, account activity and revenue across marketing channels.</p>
-          </header>
-          <div class="case-hero" aria-hidden="true">
-            <div class="case-poster">
-              <img class="case-background" src="/images/pushground-analytics-cover.webp" loading="lazy" alt="">
-              <div class="case-brand">
-                <img src="/images/pushground-wordmark.svg" alt=""><span>Analytics &amp; reporting</span>
-              </div>
-            </div>
-          </div>
-          <div class="case-breakdown">
-            <section class="case-story">
-              <h3>Long story short</h3>
-              <p>A channel could send plenty of visitors to Pushground without bringing in profitable advertisers. The team needed a way to follow what happened after a click.</p>
-              <p>I improved attribution and brought together two views of performance. Campaign reports showed entrances, signups and conversion rates. Account reports showed recurring revenue, changes in activity and churn.</p>
-              <p>Comparing the two helped the team see where new customers were coming from, cut spend on weaker campaigns and lower the cost of acquiring a customer.</p>
-            </section>
-            <div class="case-scope">
-              <div>
-                <h3>Services</h3>
-                <ul><li>Attribution</li><li>Marketing analytics</li><li>Dashboard design</li><li>Reporting</li></ul>
-              </div>
-              <div>
-                <h3>Tools</h3>
-                <ul><li>Tableau</li><li>Looker Studio</li></ul>
-              </div>
-            </div>
-          </div>
-          <section class="case-gallery" aria-labelledby="analytics-work">
-            <h3 id="analytics-work">Campaign &amp; account reports</h3>
-            <div class="case-images">
-              <figure>
-                <a class="case-example screen" href="/images/Marketing-analytics.png" aria-label="Enlarge Tableau account activity and revenue above a campaign conversion report in Looker Studio">
-                  <img loading="lazy" src="/images/Marketing-analytics.png" alt="Tableau account activity and revenue above a campaign conversion report in Looker Studio">
-                </a>
-                <figcaption>Account revenue and churn in Tableau, alongside campaign traffic and signup rates in Looker Studio.</figcaption>
-              </figure>
-            </div>
-          </section>
-        </article>
         <nav class="case-continue" aria-label="More projects">
           <a class="case-index" href="/#work"><img src="/images/service-arrow.svg" class="arrow-left" alt="" width="33" height="20"> All projects</a>
-          <a class="case-next" href="/projects/algofy/">
-            <span>Next project</span>
-            Algofy <img src="/images/service-arrow.svg" class="arrow-right" alt="" width="33" height="20">
+          <a class="case-next" href="/projects/pushground-analytics/">
+            <span>Related work</span>
+            Pushground Analytics <img src="/images/service-arrow.svg" class="arrow-right" alt="" width="33" height="20">
           </a>
         </nav>
       </main>

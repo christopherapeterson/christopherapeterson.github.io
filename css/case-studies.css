@@ -20,10 +20,6 @@
 .case-intro {
   padding-block: clamp(7.5rem, 10.8vw, 11rem) clamp(1.75rem, 2.8vw, 3rem);
 }
-.case + .case .case-intro {
-  padding-top: var(--section-space);
-  border-top: 1px solid #14171938;
-}
 .case-heading, .case-continue, .case-contact {
   display: flex;
   align-items: center;
@@ -40,12 +36,12 @@
   text-decoration: underline;
   text-underline-offset: .25em;
 }
-.case-intro :is(h1,h2) {
+.case-intro h1 {
   font-size: min(7.65vw, 7.25rem);
   line-height: 1.04;
   margin-top: .06em;
 }
-.case-analytics .case-intro h2 { font-size: min(6.1vw, 5.7rem); }
+.case-analytics .case-intro h1 { font-size: min(6.1vw, 5.7rem); }
 .case-intro > p {
   margin-top: 1.05em;
   max-width: 67ch;
@@ -232,14 +228,6 @@
   border-radius: .46em;
   background: #2e2e2e;
 }
-.case-jump {
-  display: inline-block;
-  margin-top: 2rem;
-  font: 400 .85rem/1.5 LemonMilk, sans-serif;
-  text-decoration: underline;
-  text-underline-offset: .35em;
-}
-.case-jump span { margin-left: .45rem; }
 
 .case-gallery {
   padding-block: var(--section-space);
@@ -283,7 +271,6 @@
 .case-blackstrap { --columns: 38fr 62fr; }
 .case-makermade { --columns: 61fr 39fr; }
 .case-slobuild .case-example, .case-algofy .case-example { height: auto; aspect-ratio: 4 / 3; }
-.case-pushground .case-example { height: auto; aspect-ratio: 6 / 5; }
 
 .case-continue {
   margin-inline: var(--gutter);
@@ -382,12 +369,11 @@ html:has(.case-viewer[open]) { overflow: hidden; }
   .project-page .logo-text { font-size: .92rem; }
   .project-page .navbar-brand .image { width: 1.1rem; }
   .case-intro { padding-block: 5.9rem 1.75rem; }
-  .case + .case .case-intro { padding-top: 2.5rem; }
   .case-heading { gap: .2rem; }
   .case-heading .tagline { font-size: clamp(.67rem, 2.9vw, .8rem); }
   .case-pager { margin-right: -.55rem; font-size: .7rem; gap: .1rem; }
   .case-pager img { width: 24px; }
-  .case-intro :is(h1,h2), .case-analytics .case-intro h2 {
+  .case-intro h1, .case-analytics .case-intro h1 {
     font-size: min(10.3vw, 4.25rem);
     margin-top: .2em;
   }
