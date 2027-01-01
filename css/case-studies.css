@@ -243,12 +243,6 @@
 }
 .case-images figure { min-width: 0; }
 .case-images figure:only-child { grid-column: 1 / -1; }
-.case-images figcaption {
-  font-size: clamp(.875rem, 1.04vw, 1rem);
-  margin: 1em auto 0;
-  max-width: 68ch;
-  text-wrap: pretty;
-}
 .case-example {
   display: grid;
   position: relative;
@@ -299,7 +293,7 @@ html:has(.case-viewer[open]) { overflow: hidden; }
   position: fixed;
   inset: 0;
   margin: 0;
-  padding: max(3.5rem, 6dvh) clamp(1.25rem, 5vw, 6rem) max(1.25rem, 4dvh);
+  padding: max(3.5rem, 6dvh) clamp(1.25rem, 5vw, 6rem);
   border: 0;
   max-width: none;
   max-height: none;
@@ -317,10 +311,8 @@ html:has(.case-viewer[open]) { overflow: hidden; }
 }
 .case-viewer[open] {
   display: grid;
-  grid-template: minmax(0, max-content) auto / minmax(0, 1fr);
-  align-content: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
-  gap: clamp(.75rem, 2dvh, 1.25rem);
 }
 .case-viewer img {
   max-width: 100%;
@@ -343,14 +335,6 @@ html:has(.case-viewer[open]) { overflow: hidden; }
   border-radius: 50%;
 }
 .case-dismiss:hover { background: #ffffff1a; }
-.case-viewer p {
-  font: 400 clamp(.8125rem, 1vw, .9375rem)/1.5 Poppins, sans-serif;
-  color: #d8dce0;
-  max-width: 70ch;
-  text-align: center;
-  text-wrap: balance;
-  margin: 0;
-}
 
 @media (max-width: 991px) {
   .case-breakdown { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2rem; }
